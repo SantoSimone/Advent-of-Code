@@ -1,0 +1,8 @@
+browser-cookie3
+more-itertools
+networkx
+numpy
+opencv-python
+regex
+requests
+sympy
