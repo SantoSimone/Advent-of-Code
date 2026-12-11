@@ -1,13 +1,13 @@
 import datetime
 import os
 import re
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Union, Iterable, List, Tuple, Dict
 
 import requests
 
 
-def setup_day(day: Union[int, str], year: Union[int, str]) -> None:
+def setup_day(day: int | str, year: int | str) -> None:
     """Downloads input file and puts it in proper position"""
     # Get cookies from the browser
     import browser_cookie3
@@ -35,7 +35,7 @@ def parse_ints(text: str):
     return [int(x) for x in re.findall(r'-?\d+', text)]
 
 
-def parse_grid(lines: List[str]) -> Dict[Tuple[int, int], str]:
+def parse_grid(lines: list[str]) -> dict[tuple[int, int], str]:
     """Helper function to parse a grid from a list of lines - (y, x) format"""
     return {
         (i, j): c
@@ -62,7 +62,7 @@ def cumsum(arr: Iterable):
 DIRS = ((1, 0), (0, -1), (-1, 0), (0, 1))
 
 
-def grid_neighbors(pos: Tuple[int, int], directions: Iterable[Tuple[int, int]] = DIRS) -> Iterable[Tuple[int, int]]:
+def grid_neighbors(pos: tuple[int, int], directions: Iterable[tuple[int, int]] = DIRS) -> Iterable[tuple[int, int]]:
     """ Helper function for classic grid problems where neighbors should be computed.
      Default behaviour computes the 4 neighbors with no diagonal directions.
 
@@ -94,7 +94,7 @@ def splitter(list_to_split, split_val):
     return ret
 
 
-def ravel_list(l: List):
+def ravel_list(l: list):
     """
     Ravel any nested list into a flat list
 
@@ -120,7 +120,7 @@ def full_setup():
         year = str(today.year)
     if input_type.lower() in ['', 'y']:
         input_param = "lines"
-        param_str = "lines: List[str]"
+        param_str = "lines: list[str]"
         input_str = "lines = python_utils.get_input_as_lines(day, year)"
     else:
         input_param = "txt"
@@ -130,9 +130,7 @@ def full_setup():
     os.makedirs(f'{year}/input_files', exist_ok=True)
     with open(Path(__file__).parent / f"{year}" / f"day_{day.zfill(2)}.py", 'w') as f:
         f.write(
-            f"""from typing import List
-            
-import python_utils
+            f"""import python_utils
 
 
 def d{day}p1({param_str}):
